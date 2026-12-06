@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOIDLIGHT — Deep Space Exploration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" width="1280" height="800"></canvas>
+  <div id="hud">
+    <div class="panel" id="hud-left">
+      <div class="title">VOIDLIGHT <span>· SSV AURORA</span></div>
+      <div class="row" id="res-row"></div>
+      <div class="bars">
+        <div class="bar"><label>FUEL</label><div class="track"><div id="fuel-bar"></div></div><span id="fuel-num"></span></div>
+        <div class="bar"><label>HULL</label><div class="track"><div id="hull-bar"></div></div><span id="hull-num"></span></div>
+        <div class="bar"><label>SURVEY</label><div class="track"><div id="survey-bar"></div></div><span id="survey-num"></span></div>
+      </div>
+      <div class="objective" id="objective"></div>
+    </div>
+    <div class="panel" id="hud-right">
+      <div class="panel-h">DISCOVERY LOG</div>
+      <ol id="log"></ol>
+      <div class="hint">WASD / Arrows — thrust &nbsp;·&nbsp; E — mine / survey (hold near a planet)<br>
+      Click — autopilot &nbsp;·&nbsp; Space — brake &nbsp;·&nbsp; P — pause &nbsp;·&nbsp; M — sound &nbsp;·&nbsp; R — restart</div>
+    </div>
+    <div class="panel" id="toast" hidden></div>
+    <div id="title-screen">
+      <div class="ts-inner">
+        <div class="ts-kicker">DEEP SPACE EXPLORATION · SECTOR KEPLER-442</div>
+        <h1>VOIDLIGHT</h1>
+        <p class="ts-sub">Pilot the survey ship <b>SSV Aurora</b> across six uncharted worlds.
+        Mine resources, survey every planet, and fill the discovery log —
+        before your fuel runs out.</p>
+        <div class="ts-goals">
+          <span>🪐 6 planets to survey</span><span>⛏️ 4 resources to mine</span><span>📡 2 anomaly sites</span>
+        </div>
+        <button id="start-btn">▶ &nbsp;LAUNCH MISSION</button>
+        <p class="ts-controls">WASD / Arrows to fly · hold E near a planet to mine · click anywhere to autopilot</p>
+      </div>
+    </div>
+    <div id="win-screen" hidden>
+      <div class="ts-inner">
+        <div class="ts-kicker">MISSION COMPLETE</div>
+        <h1>SECTOR SURVEYED</h1>
+        <p class="ts-sub" id="win-text"></p>
+        <button id="again-btn">↻ &nbsp;FLY AGAIN</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
